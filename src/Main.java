@@ -61,5 +61,13 @@ public class Main {
                 System.out.println(e.getAluno().getNome());
             }
         }
+
+        System.out.println("\n--------------- Livros Emprestados ---------------");
+
+        for (Emprestimo e : emprestimos) {
+            if (!e.isDevolvido()) {
+                System.out.println(e.getLivro().getTitulo());
+            }
+        }
     }
 }
