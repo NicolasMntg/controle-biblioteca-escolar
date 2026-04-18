@@ -1,14 +1,18 @@
 import model.*;
 import controller.EmprestimoController;
 
+import java.util.ArrayList;
+
 public class Main {
     public static void main(String[] args) {
+
+        ArrayList<Emprestimo> emprestimos = new ArrayList<>();
 
         // Criando livro
         Livro livro = new Livro();
         livro.setTitulo("Java Básico");
         livro.setAutor("Autor X");
-        livro.setQuantidadeDisponivel(1);
+        livro.setQuantidadeDisponivel(3);
         // Testando erro Livro Indisponivel
         // livro.setQuantidadeDisponivel(0);
 
@@ -16,16 +20,27 @@ public class Main {
         Aluno aluno = new Aluno();
         aluno.setNome("Carlos");
 
+        Aluno aluno2 = new Aluno();
+        aluno2.setNome("Nicolas");
+
         // Criando empréstimo
         Emprestimo emp = new Emprestimo();
         emp.setAluno(aluno);
         emp.setLivro(livro);
+
+        Emprestimo emp2 = new Emprestimo();
+        emp2.setAluno(aluno2);
+        emp2.setLivro(livro);
 
         // Controller
         EmprestimoController controller = new EmprestimoController();
 
         // Realizando empréstimo
         controller.emprestar(emp);
+        emprestimos.add(emp);
+
+        controller.emprestar(emp2);
+        emprestimos.add(emp2);
 
         System.out.println("Quantidade após empréstimo: " + livro.getQuantidadeDisponivel());
 
@@ -39,5 +54,12 @@ public class Main {
         //controller.devolver(emp);
 
         System.out.println("Quantidade após devolução: " + livro.getQuantidadeDisponivel());
+        System.out.println("\n--------------- Alunos com livros em aberto ---------------");
+
+        for (Emprestimo e : emprestimos) {
+            if (!e.isDevolvido()) {
+                System.out.println(e.getAluno().getNome());
+            }
+        }
     }
 }
